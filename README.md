@@ -19,6 +19,10 @@ pip install -r requirements.txt pytest
 pytest -q                           # should pass
 ```
 
+## IMPORTANT PLEASE READ
+The relevant README is located in course/BLOCK_DIFFUSION_README.md. All details of setup and one-shot reproduction are located in this file. 
+
+
 ## Running one config
 
 ```bash
