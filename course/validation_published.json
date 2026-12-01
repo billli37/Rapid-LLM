@@ -1,0 +1,60 @@
+{
+  "source": "Fast-dLLM v2, arXiv:2509.26328 (batch-size study, 7B, A100/H100, batch 64)",
+  "note": "Published runs use dynamic early stopping and a different (Qwen2.5-7B-based) model; the simulator uses a fixed number of passes per block.",
+  "rows": [
+    {
+      "hardware": "a100_80GB_1gpu.yaml",
+      "batch_size": 64,
+      "block_size": 32,
+      "refine_rounds": 0,
+      "passes_per_block": 1,
+      "sim_speedup": 1.588,
+      "published_speedup_up_to": 1.5
+    },
+    {
+      "hardware": "a100_80GB_1gpu.yaml",
+      "batch_size": 64,
+      "block_size": 32,
+      "refine_rounds": 1,
+      "passes_per_block": 2,
+      "sim_speedup": 1.218,
+      "published_speedup_up_to": 1.5
+    },
+    {
+      "hardware": "a100_80GB_1gpu.yaml",
+      "batch_size": 64,
+      "block_size": 32,
+      "refine_rounds": 2,
+      "passes_per_block": 3,
+      "sim_speedup": 0.99,
+      "published_speedup_up_to": 1.5
+    },
+    {
+      "hardware": "H100_SXM5_80GB.yaml",
+      "batch_size": 64,
+      "block_size": 32,
+      "refine_rounds": 0,
+      "passes_per_block": 1,
+      "sim_speedup": 2.08,
+      "published_speedup_up_to": 1.8
+    },
+    {
+      "hardware": "H100_SXM5_80GB.yaml",
+      "batch_size": 64,
+      "block_size": 32,
+      "refine_rounds": 1,
+      "passes_per_block": 2,
+      "sim_speedup": 1.538,
+      "published_speedup_up_to": 1.8
+    },
+    {
+      "hardware": "H100_SXM5_80GB.yaml",
+      "batch_size": 64,
+      "block_size": 32,
+      "refine_rounds": 2,
+      "passes_per_block": 3,
+      "sim_speedup": 1.221,
+      "published_speedup_up_to": 1.8
+    }
+  ]
+}

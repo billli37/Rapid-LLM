@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "check": "decode_calls",
+      "b": 8,
+      "R": 4,
+      "O": 128,
+      "expected": 80,
+      "simulated": 80,
+      "pass": true
+    },
+    {
+      "check": "decode_calls",
+      "b": 8,
+      "R": 4,
+      "O": 256,
+      "expected": 160,
+      "simulated": 160,
+      "pass": true
+    },
+    {
+      "check": "decode_calls",
+      "b": 16,
+      "R": 2,
+      "O": 128,
+      "expected": 24,
+      "simulated": 24,
+      "pass": true
+    },
+    {
+      "check": "decode_calls",
+      "b": 32,
+      "R": 8,
+      "O": 128,
+      "expected": 36,
+      "simulated": 36,
+      "pass": true
+    },
+    {
+      "check": "roofline_decode_B1",
+      "schedule": "autoregressive",
+      "simulated_decode_s": 1.55,
+      "roofline_lower_bound_s": 1.0131,
+      "memory_s": 1.0131,
+      "compute_s": 0.0063,
+      "efficiency_vs_roofline": 0.654,
+      "pass": true
+    },
+    {
+      "check": "roofline_decode_B1",
+      "schedule": "block_diffusion",
+      "simulated_decode_s": 0.973,
+      "roofline_lower_bound_s": 0.6332,
+      "memory_s": 0.6332,
+      "compute_s": 0.0314,
+      "efficiency_vs_roofline": 0.651,
+      "pass": true
+    },
+    {
+      "check": "roofline_decode_B128",
+      "schedule": "autoregressive",
+      "simulated_decode_s": 3.323,
+      "compute_s": 0.804,
+      "memory_s": 1.6015,
+      "bound": "memory",
+      "efficiency_vs_roofline": 0.482,
+      "pass": true
+    },
+    {
+      "check": "roofline_decode_B128",
+      "schedule": "block_diffusion",
+      "simulated_decode_s": 6.065,
+      "compute_s": 4.0208,
+      "memory_s": 1.0068,
+      "bound": "compute",
+      "efficiency_vs_roofline": 0.663,
+      "pass": true
+    },
+    {
+      "check": "flops_ratio_B128",
+      "expected_about": 5.0,
+      "analytic_ratio": 5.0,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

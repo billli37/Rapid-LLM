@@ -491,12 +491,24 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
             backward=None,
         )
 
-        linear_shape = (
-            batch_size,
-            output_seq_len,
-            self.hidden_dim,
-            self.vocab_size,
-        )
+        if query_tokens > 1:
+            # Multi-token decode calls (block diffusion, MTP check): single_gpu_gemm_forward prices
+            # a 4-D (batch, m, k, n) non-attention GEMM using m only, so a (B, q, H, V) head would be
+            # charged for q rows instead of B*q. Fold the batch into the row dimension, like the
+            # other dense decode GEMMs. q == 1 keeps the original shape so AR decode is unchanged.
+            linear_shape = (
+                1,
+                batch_size * output_seq_len,
+                self.hidden_dim,
+                self.vocab_size,
+            )
+        else:
+            linear_shape = (
+                batch_size,
+                output_seq_len,
+                self.hidden_dim,
+                self.vocab_size,
+            )
         linear_softmax_f, linear_softmax_mem = self.get_linear_softmax_f(linear_shape)
         if getattr(self, "disable_embedding_unembedding", False):
             linear_softmax_f = 0.0
